@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "name": "dev",
+  "when": "в проекте разрабатывают программу: от слов владельца до слияния и выпуска. После установки настрой проект скиллом setup-project",
+  "skills": [
+    {
+      "name": "pipeline",
+      "license": "MIT"
+    },
+    {
+      "name": "verify-app",
+      "license": "MIT"
+    },
+    {
+      "name": "owner-gate",
+      "license": "MIT"
+    },
+    {
+      "name": "pr",
+      "license": "MIT"
+    },
+    {
+      "name": "retro",
+      "from": "mattpocock/skills@retro",
+      "license": "MIT"
+    },
+    {
+      "name": "setup-project",
+      "license": "MIT"
+    },
+    {
+      "name": "implement",
+      "from": "mattpocock/skills@implement",
+      "license": "MIT"
+    },
+    {
+      "name": "tdd",
+      "from": "mattpocock/skills@tdd",
+      "license": "MIT"
+    },
+    {
+      "name": "code-review",
+      "from": "mattpocock/skills@code-review",
+      "license": "MIT"
+    },
+    {
+      "name": "codebase-design",
+      "from": "mattpocock/skills@codebase-design",
+      "license": "MIT"
+    },
+    {
+      "name": "diagnosing-bugs",
+      "from": "mattpocock/skills@diagnosing-bugs",
+      "license": "MIT"
+    },
+    {
+      "name": "prototype",
+      "from": "mattpocock/skills@prototype",
+      "license": "MIT"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "from": "mattpocock/skills@improve-codebase-architecture",
+      "license": "MIT"
+    },
+    {
+      "name": "grilling",
+      "from": "mattpocock/skills@grilling",
+      "license": "MIT"
+    },
+    {
+      "name": "research",
+      "from": "mattpocock/skills@research",
+      "license": "MIT"
+    },
+    {
+      "name": "domain-modeling",
+      "from": "mattpocock/skills@domain-modeling",
+      "license": "MIT"
+    },
+    {
+      "name": "grill-with-docs",
+      "from": "mattpocock/skills@grill-with-docs",
+      "license": "MIT"
+    },
+    {
+      "name": "to-spec",
+      "from": "mattpocock/skills@to-spec",
+      "license": "MIT"
+    },
+    {
+      "name": "to-tickets",
+      "from": "mattpocock/skills@to-tickets",
+      "license": "MIT"
+    },
+    {
+      "name": "implement-spec",
+      "from": "mattpocock/skills@implement-spec",
+      "license": "MIT"
+    },
+    {
+      "name": "wayfinder",
+      "from": "mattpocock/skills@wayfinder",
+      "license": "MIT"
+    },
+    {
+      "name": "writing-for-agents",
+      "from": "mattpocock/skills@writing-for-agents",
+      "license": "MIT"
+    }
+  ],
+  "needs": {
+    "pipeline": [
+      "code-review",
+      "implement",
+      "owner-gate",
+      "pr",
+      "retro",
+      "setup-project",
+      "tdd",
+      "to-spec",
+      "to-tickets"
+    ],
+    "retro": [
+      "writing-for-agents"
+    ],
+    "implement": [
+      "code-review",
+      "tdd"
+    ],
+    "tdd": [
+      "codebase-design"
+    ],
+    "grill-with-docs": [
+      "domain-modeling",
+      "grilling"
+    ],
+    "implement-spec": [
+      "code-review",
+      "tdd"
+    ],
+    "wayfinder": [
+      "domain-modeling",
+      "grilling",
+      "prototype",
+      "research"
+    ]
+  }
+}
