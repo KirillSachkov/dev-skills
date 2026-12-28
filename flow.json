@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "routes": [
+    { "id": "documents", "name": { "en": "Documents", "ru": "Документы" }, "about": { "en": "text that people read", "ru": "текст, который читают люди" } },
+    { "id": "small", "name": { "en": "Small", "ru": "Малый" }, "about": { "en": "one contained place, without a new business rule", "ru": "одно место в программе, без нового правила" } },
+    { "id": "full", "name": { "en": "Full", "ru": "Полный" }, "about": { "en": "any other task that fits one session and one PR", "ru": "любая другая задача на одну сессию и один PR" } },
+    { "id": "spec", "name": { "en": "Spec", "ru": "Спека" }, "about": { "en": "work larger than that, or you called it a spec", "ru": "работа больше этого или ты сам сказал «спека»" } }
+  ],
+  "steps": [
+    { "id": "task", "name": { "en": "Write down what should work", "ru": "Записать задачу: что должно работать" }, "who": "agent", "skills": ["pipeline"], "routes": ["small", "full"] },
+    { "id": "spec", "name": { "en": "Write a spec and split it into tickets", "ru": "Написать спеку и разбить её на тикеты" }, "who": "agent", "skills": ["pipeline", "to-spec", "to-tickets"], "routes": ["spec"] },
+    { "id": "text", "name": { "en": "Change the text and read the edit", "ru": "Изменить текст и перечитать правку" }, "who": "agent", "skills": ["pipeline"], "routes": ["documents"] },
+    { "id": "build", "name": { "en": "Write a test, then the code", "ru": "Написать тест, потом код" }, "who": "agent", "skills": ["implement", "implement-spec", "tdd"], "routes": ["small", "full", "spec"] },
+    { "id": "look", "name": { "en": "Start the program and try the change", "ru": "Запустить программу и попробовать изменение" }, "who": "agent", "routes": ["small", "full", "spec"] },
+    { "id": "review", "name": { "en": "Read the code with fresh eyes", "ru": "Прочитать код свежим взглядом" }, "who": "subagent", "skills": ["code-review"], "routes": ["full", "spec"], "back": { "to": "build", "when": { "en": "a mistake is found", "ru": "нашлась ошибка" } } },
+    { "id": "checks", "name": { "en": "Run every check, open a PR if the project works by PRs", "ru": "Прогнать все проверки, открыть PR, если он в проекте принят" }, "who": "agent", "skills": ["pr"] },
+    { "id": "try", "name": { "en": "Read the code and try the change in the program", "ru": "Прочитать код и попробовать изменение в программе" }, "who": "subagent", "skills": ["verify-app"], "routes": ["small"], "back": { "to": "build", "when": { "en": "a mistake is found", "ru": "нашлась ошибка" } } },
+    { "id": "verify", "name": { "en": "Prove in the running program that all of it works", "ru": "Доказать в работающей программе, что всё работает" }, "who": "subagent", "skills": ["verify-app"], "routes": ["full", "spec"], "if": { "en": "the change reaches the running program", "ru": "изменение доходит до работающей программы" }, "back": { "to": "build", "when": { "en": "something does not work", "ru": "что-то не работает" } } },
+    { "id": "gate", "name": { "en": "Judge whether your answer is still needed", "ru": "Решить, не нужен ли всё же твой ответ" }, "who": "subagent", "skills": ["owner-gate"], "routes": ["full", "spec"], "if": { "en": "you have allowed the merge in advance", "ru": "ты разрешил слияние заранее" } },
+    { "id": "word", "name": { "en": "Look at the result and say “merge it”", "ru": "Посмотреть результат и сказать «вливай»" }, "who": "person", "if": { "en": "the merge is not allowed yet or your answer is needed", "ru": "слияние ещё не разрешено или нужен твой ответ" } },
+    { "id": "deliver", "name": { "en": "Merge into the main branch", "ru": "Влить в главную ветку" }, "who": "agent" },
+    { "id": "release", "name": { "en": "Release and check it where people use it", "ru": "Выпустить и проверить там, где этим пользуются" }, "who": "agent", "routes": ["small", "full", "spec"], "if": { "en": "it changes what people use and the release is not put off", "ru": "меняется то, чем пользуются люди, и выпуск не отложен" } },
+    { "id": "finish", "name": { "en": "Close the task, clean up and report", "ru": "Закрыть задачу, прибрать за собой и отчитаться" }, "who": "agent" }
+  ]
+}

@@ -6,6 +6,17 @@ Skills that let one agent carry a change of your program from your words to a re
 
 Take it when agents write most of the code in a project and you want the same order of work in every project, without reading each diff yourself.
 
+## How it works
+
+<!-- skl:flow -->
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="flow/en-dark.svg">
+  <img alt="The order of work: 1. Write down what should work (pipeline) → 2. Write a spec and split it into tickets (pipeline, to-spec, to-tickets) → 3. Change the text and read the edit (pipeline) → 4. Write a test, then the code (implement, implement-spec, tdd) → 5. Start the program and try the change → 6. Read the code with fresh eyes (code-review) → 7. Run every check, open a PR if the project works by PRs (pr) → 8. Read the code and try the change in the program (verify-app) → 9. Prove in the running program that all of it works (verify-app) → 10. Judge whether your answer is still needed (owner-gate) → 11. Look at the result and say “merge it” → 12. Merge into the main branch → 13. Release and check it where people use it → 14. Close the task, clean up and report" src="flow/en-light.svg" width="440">
+</picture>
+
+<!-- /skl:flow -->
+
 ## Start
 
 Install the skills, open a new chat in the project and say:
