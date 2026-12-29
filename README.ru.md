@@ -2,7 +2,7 @@
 
 [English](README.md) · Русский
 
-Скиллы, с которыми один агент ведёт изменение программы от твоих слов до выпуска. Ты говоришь, что должно работать. Агент записывает задачу, пишет код с тестами, отдаёт его на ревью и проверку в работающей программе агентам, которые этот код не писали, и останавливается перед слиянием, пока ты не разрешишь. Потом вливает и выпускает.
+Скиллы, с которыми один агент ведёт изменение программы от твоих слов до выпуска. Ты говоришь, что должно работать. Агент записывает задачу, пишет код с тестами, отдаёт его на проверку агенту, который этот код не писал, и доводит до конца, который записан у проекта: сразу выпускает или показывает и ждёт твоего слова.
 
 Бери, если код в проекте пишут в основном агенты и ты хочешь одинаковый порядок работы во всех проектах, не читая каждую правку.
 
@@ -12,7 +12,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="flow/ru-dark.svg">
-  <img alt="Порядок работы: 1. Записать задачу: что должно работать (pipeline) → 2. Написать спеку и разбить её на тикеты (pipeline, to-spec, to-tickets) → 3. Изменить текст и перечитать правку (pipeline) → 4. Написать тест, потом код (implement, implement-spec, tdd) → 5. Запустить программу и попробовать изменение → 6. Прочитать код свежим взглядом (code-review) → 7. Прогнать все проверки; с PR проба в программе идёт рядом (pr) → 8. Прочитать код и попробовать изменение в программе (verify-app) → 9. Доказать в работающей программе, что всё работает (verify-app) → 10. Решить, не нужен ли всё же твой ответ (owner-gate) → 11. Посмотреть результат и сказать «вливай» → 12. Влить в главную ветку → 13. Выпустить и проверить там, где этим пользуются → 14. Закрыть задачу, прибрать за собой и отчитаться" src="flow/ru-light.svg" width="440">
+  <img alt="Порядок работы: 1. Записать задачу: что должно работать (pipeline) → 2. Написать спеку и разбить её на тикеты (pipeline, to-spec, to-tickets) → 3. Изменить текст и перечитать правку (pipeline) → 4. Написать тест, потом код (implement, implement-spec, tdd) → 5. Запустить программу и попробовать изменение → 6. Прочитать код свежим взглядом (code-review) → 7. Прогнать все проверки; с PR проба в программе идёт рядом (pr) → 8. Прочитать код и попробовать изменение в программе (verify-app) → 9. Доказать в работающей программе, что всё работает (verify-app) → 10. Посмотреть результат и сказать «вливай» → 11. Влить в главную ветку → 12. Выпустить и проверить там, где этим пользуются → 13. Закрыть задачу, прибрать за собой и отчитаться" src="flow/ru-light.svg" width="440">
 </picture>
 
 <!-- /skl:flow -->
@@ -27,14 +27,17 @@
 
 | Говоришь | Чем закончится |
 | --- | --- |
-| «Сделай …» | Готово и проверено, но не влито: агент показывает результат и ждёт тебя |
+| «Сделай …» | Как записано у проекта: сразу выпущено или показано и ждёт тебя |
+| «Сначала покажи» | Готово и проверено, но не влито |
 | «Сделай и вливай» | Влито, выпущено и проверено там, где этим пользуются |
 | «Вливай» о готовой работе | То же самое |
 | «Влей, но не выпускай» | Влито, выпуск ждёт |
 
-Кто разрешает слияние и что идёт после него, записано в первых двух строках `docs/agents/project-settings.md`. Попроси агента поменять их для одного проекта.
+Конец по умолчанию и стадия проекта записаны в первых строках `docs/agents/project-settings.md`. Пока программой никто не пользуется, это черновик: без PR, CI и выпусков. Попроси агента поменять их для одного проекта.
 
-- Работу на один PR делает один агент. Большая становится спекой с билетами, каждый билет пишет агент с чистым контекстом.
+- Задачу делает один агент. Большая работа становится очередью задач, каждая в свежем треде. Спека с билетами нужна, только если части не имеют смысла по одной.
+- Говори, что хочешь получить в конце. Агент запишет в задачу, как увидеть, что это готово, докажет каждый результат и на этом остановится.
+- Память агента – сама задача в GitHub: прогресс отмечен там, поэтому длинный разговор или свежий тред продолжают с того же места.
 - Нужны Git и задачи в GitHub Issues с командой `gh`. Проект без PR и без CI тоже подойдёт.
 - Две программы названы, но не обязательны: [Task Kit](https://github.com/KirillSachkov/task-kit) держит правила задач одинаковыми во всех проектах, [Herdr Kit](https://github.com/KirillSachkov/herdr-kit) открывает новый тред для работы.
 
@@ -44,9 +47,8 @@
 
 | Скилл | Что делает | Автор |
 | --- | --- | --- |
-| [pipeline](skills/pipeline/SKILL.md) | Carry a change of this project's program, not of the content it holds, from the owner's words to a delivered or released result. | [KirillSachkov](https://github.com/KirillSachkov) |
+| [pipeline](skills/pipeline/SKILL.md) | Carry a change of this project's program, not of the content it holds, from the owner's words to the result. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [verify-app](skills/verify-app/SKILL.md) | Prove in the running program that a finished change works for its user, and report a verdict with evidence. | [KirillSachkov](https://github.com/KirillSachkov) |
-| [owner-gate](skills/owner-gate/SKILL.md) | Decide whether a finished change needs the owner before it is delivered. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [pr](skills/pr/SKILL.md) | Use when writing a PR body. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [retro](skills/retro/SKILL.md) | Conduct a retrospective on a coding session. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [setup-project](skills/setup-project/SKILL.md) | Set a software project up for the `dev` pack: facts, delivery, checks, verification, entry in AGENTS.md. | [KirillSachkov](https://github.com/KirillSachkov) |
@@ -64,7 +66,6 @@
 | [to-spec](skills/to-spec/SKILL.md) | Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [to-tickets](skills/to-tickets/SKILL.md) | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker… | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [implement-spec](skills/implement-spec/SKILL.md) | Implement the result of /to-spec and /to-tickets in code. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [wayfinder](skills/wayfinder/SKILL.md) | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time… | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Writing documents for agents. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
 <!-- /skl:skills -->
@@ -100,7 +101,7 @@ npx -y skills add KirillSachkov/dev-skills --skill "*" -y       # в этот п
 npx -y skills add KirillSachkov/dev-skills --skill "*" -g -y    # для всех проектов этого компьютера
 ```
 
-Затем открой новый чат. Агент должен видеть там: `pipeline`, `verify-app`, `owner-gate`, `pr`, `retro`, `setup-project`, `implement`, `tdd`, `code-review`, `codebase-design`, `diagnosing-bugs`, `prototype`, `improve-codebase-architecture`, `grilling`, `research`, `domain-modeling`, `grill-with-docs`, `to-spec`, `to-tickets`, `implement-spec`, `wayfinder`, `writing-for-agents`.
+Затем открой новый чат. Агент должен видеть там: `pipeline`, `verify-app`, `pr`, `retro`, `setup-project`, `implement`, `tdd`, `code-review`, `codebase-design`, `diagnosing-bugs`, `prototype`, `improve-codebase-architecture`, `grilling`, `research`, `domain-modeling`, `grill-with-docs`, `to-spec`, `to-tickets`, `implement-spec`, `writing-for-agents`.
 
 <!-- /skl:install -->
 
@@ -149,7 +150,6 @@ npx -y skills update -p -y --discover
 | to-spec | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/to-spec/LICENSE) |
 | to-tickets | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/to-tickets/LICENSE) |
 | implement-spec | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/implement-spec/LICENSE) |
-| wayfinder | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/wayfinder/LICENSE) |
 | writing-for-agents | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/writing-for-agents/LICENSE) |
 
 <!-- /skl:authors -->

@@ -12,10 +12,6 @@
       "license": "MIT"
     },
     {
-      "name": "owner-gate",
-      "license": "MIT"
-    },
-    {
       "name": "pr",
       "license": "MIT"
     },
@@ -99,11 +95,6 @@
       "license": "MIT"
     },
     {
-      "name": "wayfinder",
-      "from": "mattpocock/skills@wayfinder",
-      "license": "MIT"
-    },
-    {
       "name": "writing-for-agents",
       "from": "mattpocock/skills@writing-for-agents",
       "license": "MIT"
@@ -113,7 +104,6 @@
     "pipeline": [
       "code-review",
       "implement",
-      "owner-gate",
       "pr",
       "retro",
       "setup-project",
@@ -138,12 +128,6 @@
     "implement-spec": [
       "code-review",
       "tdd"
-    ],
-    "wayfinder": [
-      "domain-modeling",
-      "grilling",
-      "prototype",
-      "research"
     ]
   }
 }
