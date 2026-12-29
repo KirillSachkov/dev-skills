@@ -14,7 +14,7 @@ GitHub cannot see a review or a verification, so each leaves a record on the exa
 
 ```sh
 python3 .agents/skills/pipeline/land.py record review <SHA> "Два ревьюера, 3 замечания исправлены"
-python3 .agents/skills/pipeline/land.py record verify <SHA> "PASS, 6 пунктов"    # --failed for FAIL
+python3 .agents/skills/pipeline/land.py record verify <SHA> "PASS, 6 пунктов"    # --failed for FAIL; --pr <number> from another branch
 python3 .agents/skills/pipeline/land.py check    # what this PR still needs
 python3 .agents/skills/pipeline/land.py merge    # refuses while something is missing
 ```
