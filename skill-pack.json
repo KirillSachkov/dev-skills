@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "dev",
-  "when": "в проекте разрабатывают программу: от слов владельца до слияния и выпуска. После установки настрой проект скиллом setup-project",
+  "when": "в проекте пишут программу. От задачи или спеки до согласованного результата. Настройка – setup-project",
   "skills": [
     {
       "name": "pipeline",
@@ -104,10 +104,9 @@
     "pipeline": [
       "code-review",
       "implement",
+      "implement-spec",
       "pr",
-      "retro",
       "setup-project",
-      "tdd",
       "to-spec",
       "to-tickets"
     ],
@@ -121,13 +120,21 @@
     "tdd": [
       "codebase-design"
     ],
+    "improve-codebase-architecture": [
+      "codebase-design",
+      "domain-modeling",
+      "grilling"
+    ],
     "grill-with-docs": [
       "domain-modeling",
       "grilling"
     ],
+    "to-tickets": [
+      "to-spec"
+    ],
     "implement-spec": [
       "code-review",
-      "tdd"
+      "implement"
     ]
   }
 }

@@ -1,24 +1,29 @@
 {
   "format": 1,
   "routes": [
-    {"id": "documents", "name": {"en": "Text", "ru": "Текст"}, "about": {"en": "text that people read", "ru": "текст, который читают люди"}},
-    {"id": "small", "name": {"en": "Small", "ru": "Обычный"}, "about": {"en": "most tasks", "ru": "большинство задач"}},
-    {"id": "full", "name": {"en": "Full", "ru": "Полный"}, "about": {"en": "money, access, personal data, release scripts, mass messages", "ru": "деньги, доступ, данные людей, скрипт выпуска, массовые сообщения"}},
-    {"id": "spec", "name": {"en": "Spec", "ru": "Спека"}, "about": {"en": "parts that make sense only together", "ru": "части, которые имеют смысл только вместе"}}
+    {"id":"record","name":{"en":"Task or spec","ru":"Задача или спека"},"about":{"en":"record only","ru":"только запись"}},
+    {"id":"small","name":{"en":"Small","ru":"Обычная"},"about":{"en":"a direct change","ru":"изменение программы"}},
+    {"id":"full","name":{"en":"Full","ru":"Полная"},"about":{"en":"high impact or project requirements","ru":"высокий риск или требование проекта"}},
+    {"id":"spec","name":{"en":"Integration","ru":"Сборка по спеке"},"about":{"en":"implement related parts together","ru":"реализовать связанные части как одно целое"}},
+    {"id":"documents","name":{"en":"Text","ru":"Текст"},"about":{"en":"edit non-product text","ru":"изменить текст вне программы"}},
+    {"id":"delivery","name":{"en":"Delivery","ru":"Доставка"},"about":{"en":"continue checked work","ru":"продолжить проверенную работу"}}
   ],
   "steps": [
-    {"id": "task", "name": {"en": "Write down what should work", "ru": "Записать задачу: что должно работать"}, "who": "agent", "skills": ["pipeline"], "routes": ["small", "full"]},
-    {"id": "spec", "name": {"en": "Write a spec and split it into tickets", "ru": "Написать спеку и разбить её на тикеты"}, "who": "agent", "skills": ["pipeline", "to-spec", "to-tickets"], "routes": ["spec"]},
-    {"id": "text", "name": {"en": "Change the text and read the edit", "ru": "Изменить текст и перечитать правку"}, "who": "agent", "skills": ["pipeline"], "routes": ["documents"]},
-    {"id": "build", "name": {"en": "Write a test, then the code", "ru": "Написать тест, потом код"}, "who": "agent", "skills": ["implement", "implement-spec", "tdd"], "routes": ["small", "full", "spec"]},
-    {"id": "look", "name": {"en": "Start the program and try the change", "ru": "Запустить программу и попробовать изменение"}, "who": "agent", "routes": ["small", "full", "spec"]},
-    {"id": "review", "name": {"en": "Read the code with fresh eyes", "ru": "Прочитать код свежим взглядом"}, "who": "subagent", "skills": ["code-review"], "routes": ["full", "spec"], "back": {"to": "build", "when": {"en": "a mistake is found", "ru": "нашлась ошибка"}}},
-    {"id": "checks", "name": {"en": "Run every check; with a PR the program is tried meanwhile", "ru": "Прогнать все проверки; с PR проба в программе идёт рядом"}, "who": "agent", "skills": ["pr"]},
-    {"id": "try", "name": {"en": "Read the code and try the change in the program", "ru": "Прочитать код и попробовать изменение в программе"}, "who": "subagent", "skills": ["verify-app"], "routes": ["small"], "back": {"to": "build", "when": {"en": "a mistake is found", "ru": "нашлась ошибка"}}},
-    {"id": "verify", "name": {"en": "Prove in the running program that all of it works", "ru": "Доказать в работающей программе, что всё работает"}, "who": "subagent", "skills": ["verify-app"], "routes": ["full", "spec"], "if": {"en": "the change reaches the running program", "ru": "изменение доходит до работающей программы"}, "back": {"to": "build", "when": {"en": "something does not work", "ru": "что-то не работает"}}},
-    {"id": "word", "name": {"en": "Look at the result and say “merge it”", "ru": "Посмотреть результат и сказать «вливай»"}, "who": "person", "if": {"en": "the project shows before the merge, or a reason to ask was found", "ru": "проект показывает до слияния или нашлась причина спросить"}},
-    {"id": "deliver", "name": {"en": "Merge into the main branch", "ru": "Влить в главную ветку"}, "who": "agent"},
-    {"id": "release", "name": {"en": "Release and check it where people use it", "ru": "Выпустить и проверить там, где этим пользуются"}, "who": "agent", "routes": ["small", "full", "spec"], "if": {"en": "it changes what people use and the release is not put off", "ru": "меняется то, чем пользуются люди, и выпуск не отложен"}},
-    {"id": "finish", "name": {"en": "Close the task, clean up and report", "ru": "Закрыть задачу, прибрать за собой и отчитаться"}, "who": "agent"}
+    {"id":"goal","name":{"en":"Identify the goal, existing work and limits","ru":"Уточнить цель, что уже сделано и что разрешено"},"who":"agent","skills":["pipeline"]},
+    {"id":"card","name":{"en":"Create or expand one card and stop","ru":"Создать или дополнить одну карточку и остановиться"},"who":"agent","skills":["to-spec"],"routes":["record"]},
+    {"id":"start","name":{"en":"Hand off once to a fresh session","ru":"Один раз передать работу в новую сессию"},"who":"agent","routes":["small","full","spec","documents"],"if":{"en":"implementation follows discussion, unless asked to stay","ru":"после обсуждения сказали «реализуй» и не просили остаться здесь"}},
+    {"id":"parts","name":{"en":"Identify outcomes and dependencies","ru":"Выделить результаты и связи между ними"},"who":"agent","skills":["to-tickets"],"routes":["spec"],"if":{"en":"a breakdown is needed","ru":"нужна разбивка"}},
+    {"id":"build","name":{"en":"Build the change with tests","ru":"Реализовать изменение с тестами"},"who":"agent","skills":["implement","tdd"],"routes":["small","full"]},
+    {"id":"integrate","name":{"en":"Build assigned parts and integrate them","ru":"Выполнить порученные части и собрать их вместе"},"who":"agent","skills":["implement-spec","implement","tdd"],"routes":["spec"]},
+    {"id":"text","name":{"en":"Edit and reread the text","ru":"Изменить и проверить текст"},"who":"agent","routes":["documents"]},
+    {"id":"pr","name":{"en":"Prepare the pull request","ru":"Подготовить PR"},"who":"agent","skills":["pr"],"routes":["small","full","spec","documents"],"if":{"en":"the project uses pull requests","ru":"проект работает через PR"}},
+    {"id":"review","name":{"en":"Review against goal and standards, run checks","ru":"Сверить с целью и стандартами, выполнить проверки"},"who":"agent","skills":["code-review"],"routes":["small","full","spec","documents"]},
+    {"id":"proof","name":{"en":"Try each result using the chosen verifier","ru":"Проверить результат способом проекта"},"who":"agent","skills":["verify-app"],"routes":["small","full","spec"],"if":{"en":"behaviour is observable, using the local verifier when configured","ru":"поведение видно в программе. Локальный скилл заменяет verify-app"}},
+    {"id":"independent","name":{"en":"Review and verify independently","ru":"Независимо проверить изменение"},"who":"subagent","routes":["small","spec","documents"],"if":{"en":"Small or agent instructions, subject to project exceptions","ru":"для обычных задач и инструкций агентов с учётом исключений проекта"}},
+    {"id":"separate","name":{"en":"Separate standards, spec and verification reviews","ru":"Раздельно проверить стандарты, спеку и результат"},"who":"subagent","routes":["full","spec"],"if":{"en":"Full, subject to project exceptions","ru":"для полной проверки с учётом исключений проекта"}},
+    {"id":"gate","name":{"en":"Check evidence, authority and automatic effects","ru":"Сверить доказательства, права и автоматику"},"who":"agent","routes":["small","full","spec","documents","delivery"],"next":{"to":"report","when":{"en":"Show, missing proof or a conflicting effect","ru":"нужен показ, не хватает проверки или действие нарушит запрет"}}},
+    {"id":"merge","name":{"en":"Merge the checked revision","ru":"Влить проверенную версию"},"who":"agent","routes":["small","full","spec","documents","delivery"],"if":{"en":"merge is authorized and still pending","ru":"слияние разрешено и ещё не выполнено"}},
+    {"id":"release","name":{"en":"Release and check the live result","ru":"Выпустить и проверить рабочую версию"},"who":"agent","routes":["small","full","spec","documents","delivery"],"if":{"en":"the project or owner authorizes release and no hold applies","ru":"выпуск разрешён проектом или владельцем и не отложен"}},
+    {"id":"report","name":{"en":"Return evidence and stopping point to the origin","ru":"Вернуть в исходный чат результат и точку остановки"},"who":"agent","routes":["small","full","spec","documents","delivery"]}
   ]
 }

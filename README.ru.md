@@ -2,9 +2,7 @@
 
 [English](README.md) · Русский
 
-Скиллы, с которыми один агент ведёт изменение программы от твоих слов до выпуска. Ты говоришь, что должно работать. Агент записывает задачу, пишет код с тестами, отдаёт его на проверку агенту, который этот код не писал, и доводит до конца, который записан у проекта: сразу выпускает или показывает и ждёт твоего слова.
-
-Бери, если код в проекте пишут в основном агенты и ты хочешь одинаковый порядок работы во всех проектах, не читая каждую правку.
+С этими скиллами можно оформить обсуждение в задачу, а по отдельной команде получить проверенное изменение программы. У проекта остаются свои инструменты, обязательные проверки и правила выпуска.
 
 ## Как идёт работа
 
@@ -12,34 +10,28 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="flow/ru-dark.svg">
-  <img alt="Порядок работы: 1. Записать задачу: что должно работать (pipeline) → 2. Написать спеку и разбить её на тикеты (pipeline, to-spec, to-tickets) → 3. Изменить текст и перечитать правку (pipeline) → 4. Написать тест, потом код (implement, implement-spec, tdd) → 5. Запустить программу и попробовать изменение → 6. Прочитать код свежим взглядом (code-review) → 7. Прогнать все проверки; с PR проба в программе идёт рядом (pr) → 8. Прочитать код и попробовать изменение в программе (verify-app) → 9. Доказать в работающей программе, что всё работает (verify-app) → 10. Посмотреть результат и сказать «вливай» → 11. Влить в главную ветку → 12. Выпустить и проверить там, где этим пользуются → 13. Закрыть задачу, прибрать за собой и отчитаться" src="flow/ru-light.svg" width="440">
+  <img alt="Порядок работы: 1. Уточнить цель, что уже сделано и что разрешено (pipeline) → 2. Создать или дополнить одну карточку и остановиться (to-spec) → 3. Один раз передать работу в новую сессию → 4. Выделить результаты и связи между ними (to-tickets) → 5. Реализовать изменение с тестами (implement, tdd) → 6. Выполнить порученные части и собрать их вместе (implement-spec, implement, tdd) → 7. Изменить и проверить текст → 8. Подготовить PR (pr) → 9. Сверить с целью и стандартами, выполнить проверки (code-review) → 10. Проверить результат способом проекта (verify-app) → 11. Независимо проверить изменение → 12. Раздельно проверить стандарты, спеку и результат → 13. Сверить доказательства, права и автоматику → 14. Влить проверенную версию → 15. Выпустить и проверить рабочую версию → 16. Вернуть в исходный чат результат и точку остановки" src="flow/ru-light.svg" width="440">
 </picture>
 
 <!-- /skl:flow -->
 
 ## Начало
 
-Поставь скиллы, открой в проекте новый чат и скажи:
+После установки открой новый чат в проекте и скажи «Настрой этот проект под пак dev». Агент запишет порядок работы в `docs/agents/project-settings.md` или существующий справочник проекта. В пустом проекте можно начать локально с поручения в чате. Доска, GitHub и CI нужны только там, где их требует проект. После обсуждения реализацию принимает новая сессия, если ты не попросил остаться в текущей. Начать можно одному. Для кода и инструкций агентов по умолчанию нужна независимая проверка. Без проверяющего она останется открытой, если проект прямо не разрешает исключение.
 
-> Настрой этот проект под пак dev.
-
-Агент осмотрит проект и одним сообщением предложит, как здесь работать: что проверять, как запускать программу, как выпускать, что решаешь только ты. Ответы он запишет в `docs/agents/`. Дальше:
-
-| Говоришь | Чем закончится |
+| Говоришь | Результат |
 | --- | --- |
-| «Сделай …» | Как записано у проекта: сразу выпущено или показано и ждёт тебя |
-| «Сначала покажи» | Готово и проверено, но не влито |
-| «Сделай и вливай» | Влито, выпущено и проверено там, где этим пользуются |
-| «Вливай» о готовой работе | То же самое |
-| «Влей, но не выпускай» | Влито, выпуск ждёт |
+| «Создай задачу на экспорт отчёта» | Одна новая или дополненная карточка с целью и критериями. Работа ждёт. |
+| «Создай спеку по ней» | Та же карточка подробнее. Работа по-прежнему ждёт. |
+| «Реализуй» после обсуждения | Новая сессия один раз получает договорённости и границы. Если клиент поддерживает возврат, вопросы и результат придут сюда. |
+| «Сначала покажи» | Проверенный результат для просмотра до слияния |
+| «Вливай» | Влить указанное изменение после проверок. Для выпуска нужно своё разрешение. |
+| «Влей без выпуска» | Отложить выпуск. Если слияние сразу введёт изменение в работу, остановиться до слияния. |
+| «Выпусти» | Выпустить согласованную версию по правилам проекта и проверить её в работе |
 
-Конец по умолчанию и стадия проекта записаны в первых строках `docs/agents/project-settings.md`. Пока программой никто не пользуется, это черновик: без PR, CI и выпусков. Попроси агента поменять их для одного проекта.
+Если сессию нельзя открыть автоматически, ты получишь готовое поручение для нового чата. Скажи «сделай здесь», чтобы остаться. Прямое поручение можно выполнять сразу. Без трекера карточка останется в чате или согласованном файле.
 
-- Задачу делает один агент. Большая работа становится очередью задач, каждая в свежем треде. Спека с билетами нужна, только если части не имеют смысла по одной.
-- Говори, что хочешь получить в конце. Агент запишет в задачу, как увидеть, что это готово, докажет каждый результат и на этом остановится.
-- Память агента – сама задача в GitHub: прогресс отмечен там, поэтому длинный разговор или свежий тред продолжают с того же места.
-- Нужны Git и задачи в GitHub Issues с командой `gh`. Проект без PR и без CI тоже подойдёт.
-- Две программы названы, но не обязательны: [Task Kit](https://github.com/KirillSachkov/task-kit) держит правила задач одинаковыми во всех проектах, [Herdr Kit](https://github.com/KirillSachkov/herdr-kit) открывает новый тред для работы.
+«Сначала покажи» останавливает работу до слияния даже при автоматическом режиме. В остальных случаях учитывай поручение и **Merge**. Без разрешения покажи результат и дождись решения. **After the merge** определяет, произойдёт ли выпуск автоматически, разрешён ли он отдельно, ждёт решения или не нужен. Поручение может ограничить оба действия. Скилл проекта может заменить `verify-app`. Для встроенной проверки слияния на GitHub нужны Git, Python 3.9+, авторизованная команда `gh` и GitHub Actions.
 
 ## Скиллы
 
@@ -47,25 +39,25 @@
 
 | Скилл | Что делает | Автор |
 | --- | --- | --- |
-| [pipeline](skills/pipeline/SKILL.md) | Carry a change of this project's program, not of the content it holds, from the owner's words to the result. | [KirillSachkov](https://github.com/KirillSachkov) |
-| [verify-app](skills/verify-app/SKILL.md) | Prove in the running program that a finished change works for its user, and report a verdict with evidence. | [KirillSachkov](https://github.com/KirillSachkov) |
+| [pipeline](skills/pipeline/SKILL.md) | Deliver a software change, resume it or act on reviewed work. | [KirillSachkov](https://github.com/KirillSachkov) |
+| [verify-app](skills/verify-app/SKILL.md) | Check promised behaviour in the running program at a known revision. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [pr](skills/pr/SKILL.md) | Use when writing a PR body. | [KirillSachkov](https://github.com/KirillSachkov) |
-| [retro](skills/retro/SKILL.md) | Conduct a retrospective on a coding session. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [setup-project](skills/setup-project/SKILL.md) | Set a software project up for the `dev` pack: facts, delivery, checks, verification, entry in AGENTS.md. | [KirillSachkov](https://github.com/KirillSachkov) |
-| [implement](skills/implement/SKILL.md) | Implement a piece of work based on a spec or set of tickets. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [retro](skills/retro/SKILL.md) | Review a coding session and suggest improvements to the agent's environment. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [setup-project](skills/setup-project/SKILL.md) | Configure a software project for dev or change its delivery, checks or verification settings. | [KirillSachkov](https://github.com/KirillSachkov) |
+| [implement](skills/implement/SKILL.md) | Build an assigned change from a brief, task or spec. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [tdd](skills/tdd/SKILL.md) | Test-driven development. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [code-review](skills/code-review/SKILL.md) | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding… | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [code-review](skills/code-review/SKILL.md) | Review a branch, PR or working changes against both project standards and the agreed result. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [codebase-design](skills/codebase-design/SKILL.md) | Shared vocabulary for designing deep modules. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) | Diagnosis loop for hard bugs and performance regressions. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [prototype](skills/prototype/SKILL.md) | Build a throwaway prototype to answer a design question. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [grilling](skills/grilling/SKILL.md) | Grill the user relentlessly about a plan, decision, or idea. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) | Diagnose a hard bug or performance regression. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [prototype](skills/prototype/SKILL.md) | Build a throwaway prototype to test a design question about behaviour or UI. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | Find costly seams in a codebase and recommend where deeper modules would improve testability and maintenance. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [grilling](skills/grilling/SKILL.md) | Stress-test a plan, idea or decision when the user requests a design interview. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [research](skills/research/SKILL.md) | Investigate a question using primary sources. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [domain-modeling](skills/domain-modeling/SKILL.md) | Build and sharpen a project's domain model. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [grill-with-docs](skills/grill-with-docs/SKILL.md) | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [to-spec](skills/to-spec/SKILL.md) | Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [to-tickets](skills/to-tickets/SKILL.md) | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker… | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [implement-spec](skills/implement-spec/SKILL.md) | Implement the result of /to-spec and /to-tickets in code. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [grill-with-docs](skills/grill-with-docs/SKILL.md) | Interview the user about a design and document agreed terms and decisions when requested. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [to-spec](skills/to-spec/SKILL.md) | Record or expand one task or spec from the discussion. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [to-tickets](skills/to-tickets/SKILL.md) | Split an agreed goal into independently verifiable slices and identify blockers. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [implement-spec](skills/implement-spec/SKILL.md) | Integrate assigned parts of a spec into one checked result. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Writing documents for agents. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
 <!-- /skl:skills -->
