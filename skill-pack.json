@@ -80,17 +80,17 @@
       "license": "MIT"
     },
     {
-      "name": "to-spec",
+      "name": "define-task",
       "from": "mattpocock/skills@to-spec",
       "license": "MIT"
     },
     {
-      "name": "to-tickets",
+      "name": "plan",
       "from": "mattpocock/skills@to-tickets",
       "license": "MIT"
     },
     {
-      "name": "implement-spec",
+      "name": "implement-plan",
       "from": "mattpocock/skills@implement-spec",
       "license": "MIT"
     },
@@ -103,12 +103,12 @@
   "needs": {
     "pipeline": [
       "code-review",
+      "define-task",
       "implement",
-      "implement-spec",
+      "implement-plan",
+      "plan",
       "pr",
-      "setup-project",
-      "to-spec",
-      "to-tickets"
+      "setup-project"
     ],
     "retro": [
       "writing-for-agents"
@@ -129,10 +129,10 @@
       "domain-modeling",
       "grilling"
     ],
-    "to-tickets": [
-      "to-spec"
+    "plan": [
+      "define-task"
     ],
-    "implement-spec": [
+    "implement-plan": [
       "code-review",
       "implement"
     ]

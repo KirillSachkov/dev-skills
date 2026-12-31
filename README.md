@@ -1,4 +1,4 @@
-# dev
+# DevPipeline · dev
 
 English · [Русский](README.ru.md)
 
@@ -6,11 +6,13 @@ Use these skills to turn a discussion into a task and, when asked, deliver a che
 
 ## How it works
 
+“Let’s discuss export” stays in chat. “Do it” finds or prepares one task and starts. DevPipeline keeps a shared model and its tests together. One lead integrates separately testable outcomes, parallelizing where worthwhile and allowed. Corrections and retries continue the same task.
+
 <!-- skl:flow -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="flow/en-dark.svg">
-  <img alt="The order of work: 1. Identify the goal, existing work and limits (pipeline) → 2. Create or expand one card and stop (to-spec) → 3. Hand off once to a fresh session → 4. Identify outcomes and dependencies (to-tickets) → 5. Build the change with tests (implement, tdd) → 6. Build assigned parts and integrate them (implement-spec, implement, tdd) → 7. Edit and reread the text → 8. Prepare the pull request (pr) → 9. Review against goal and standards, run checks (code-review) → 10. Try each result using the chosen verifier (verify-app) → 11. Review and verify independently → 12. Separate standards, spec and verification reviews → 13. Check evidence, authority and automatic effects → 14. Merge the checked revision → 15. Release and check the live result → 16. Return evidence and stopping point to the origin" src="flow/en-light.svg" width="440">
+  <img alt="The order of work: 1. Check the goal, existing work and limits (pipeline) → 2. Create or expand one card and stop (define-task) → 3. Find or prepare the task for execution (define-task) → 4. Hand off once to a fresh session → 5. Choose one change or dependent stages (plan) → 6. Build the change with tests (implement, tdd) → 7. Build assigned parts and integrate them (implement-plan, implement, tdd) → 8. Edit and reread the text → 9. Prepare the pull request (pr) → 10. Review against goal and standards, run checks (code-review) → 11. Try each result using the chosen verifier (verify-app) → 12. Review and verify independently → 13. Separate standards, spec and verification reviews → 14. Check evidence, authority and automatic effects → 15. Merge the checked revision → 16. Release and check the live result → 17. Return evidence and stopping point to the origin" src="flow/en-light.svg" width="440">
 </picture>
 
 <!-- /skl:flow -->
@@ -39,7 +41,7 @@ An explicit hold overrides standing permission. Otherwise follow **Merge**. With
 
 | Skill | What it does | Author |
 | --- | --- | --- |
-| [pipeline](skills/pipeline/SKILL.md) | Deliver a software change, resume it or act on reviewed work. | [KirillSachkov](https://github.com/KirillSachkov) |
+| [pipeline](skills/pipeline/SKILL.md) | DevPipeline – deliver a software change, resume it or act on reviewed work. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [verify-app](skills/verify-app/SKILL.md) | Check promised behaviour in the running program at a known revision. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [pr](skills/pr/SKILL.md) | Use when writing a PR body. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [retro](skills/retro/SKILL.md) | Review a session or prevent recurrence of a confirmed mistake. | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -55,9 +57,9 @@ An explicit hold overrides standing permission. Otherwise follow **Merge**. With
 | [research](skills/research/SKILL.md) | Investigate a question using primary sources. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [domain-modeling](skills/domain-modeling/SKILL.md) | Build and sharpen a project's domain model. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | Interview the user about a design and document agreed terms and decisions when requested. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [to-spec](skills/to-spec/SKILL.md) | Record or expand one task or spec from the discussion. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [to-tickets](skills/to-tickets/SKILL.md) | Split an agreed goal into independently verifiable slices and identify blockers. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [implement-spec](skills/implement-spec/SKILL.md) | Integrate assigned parts of a spec into one checked result. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [define-task](skills/define-task/SKILL.md) | Record or expand one task or spec from the discussion. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [plan](skills/plan/SKILL.md) | Choose how to build a software change in DevPipeline. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [implement-plan](skills/implement-plan/SKILL.md) | Execute and integrate several agreed outcomes in DevPipeline. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Writing documents for agents. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
 <!-- /skl:skills -->
@@ -93,11 +95,25 @@ npx -y skills add KirillSachkov/dev-skills --skill "*" -y       # into this proj
 npx -y skills add KirillSachkov/dev-skills --skill "*" -g -y    # for all projects of this computer
 ```
 
-Then open a new chat. The agent should see there: `pipeline`, `verify-app`, `pr`, `retro`, `setup-project`, `implement`, `tdd`, `code-review`, `codebase-design`, `diagnosing-bugs`, `prototype`, `improve-codebase-architecture`, `grilling`, `research`, `domain-modeling`, `grill-with-docs`, `to-spec`, `to-tickets`, `implement-spec`, `writing-for-agents`.
+Then open a new chat. The agent should see there: `pipeline`, `verify-app`, `pr`, `retro`, `setup-project`, `implement`, `tdd`, `code-review`, `codebase-design`, `diagnosing-bugs`, `prototype`, `improve-codebase-architecture`, `grilling`, `research`, `domain-modeling`, `grill-with-docs`, `define-task`, `plan`, `implement-plan`, `writing-for-agents`.
 
 <!-- /skl:install -->
 
 ## Update
+
+**First upgrade from the previous names with skl.** Ask the agent to migrate the installed pack as one operation. Check the source, local pack name, overrides, conflicts and pending edits first. For an unmodified `dev` installation run the following in order. Review each plan before applying. Keep the affected projects idle until the last check.
+
+```sh
+skl update KirillSachkov/dev-skills --new
+skl update KirillSachkov/dev-skills --new --apply
+skl pack drop dev to-spec to-tickets implement-spec
+skl pack drop dev to-spec to-tickets implement-spec --apply
+skl sync
+skl sync --apply
+skl status --check
+```
+
+Check that the update includes all three replacements before dropping the old entries. Use the actual local pack name and only the old entries still present. Preserve custom versions and unrelated changes. Update project references in the same order to `define-task`, `plan` and `implement-plan`. Check the lock and new chat for a single copy of each. The old sources stay in the library. Skip this migration on fresh installs and subsequent updates.
 
 <!-- skl:update -->
 
@@ -139,9 +155,9 @@ The skills of other authors keep their licenses:
 | research | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/research/LICENSE) |
 | domain-modeling | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/domain-modeling/LICENSE) |
 | grill-with-docs | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/grill-with-docs/LICENSE) |
-| to-spec | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/to-spec/LICENSE) |
-| to-tickets | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/to-tickets/LICENSE) |
-| implement-spec | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/implement-spec/LICENSE) |
+| define-task | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/define-task/LICENSE) |
+| plan | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/plan/LICENSE) |
+| implement-plan | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/implement-plan/LICENSE) |
 | writing-for-agents | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/writing-for-agents/LICENSE) |
 
 <!-- /skl:authors -->

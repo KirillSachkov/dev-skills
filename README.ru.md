@@ -1,4 +1,4 @@
-# dev
+# DevPipeline · dev
 
 [English](README.md) · Русский
 
@@ -6,11 +6,13 @@
 
 ## Как идёт работа
 
+«Обсудим экспорт» остаётся в чате. «Делай» находит или готовит задачу и запускает работу. DevPipeline оставляет общую модель и её тесты вместе. За сборку проверяемых по отдельности результатов отвечает один исполнитель. Он ведёт части параллельно, когда это выгодно и разрешено. Поправки и повторы продолжают ту же задачу.
+
 <!-- skl:flow -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="flow/ru-dark.svg">
-  <img alt="Порядок работы: 1. Уточнить цель, что уже сделано и что разрешено (pipeline) → 2. Создать или дополнить одну карточку и остановиться (to-spec) → 3. Один раз передать работу в новую сессию → 4. Выделить результаты и связи между ними (to-tickets) → 5. Реализовать изменение с тестами (implement, tdd) → 6. Выполнить порученные части и собрать их вместе (implement-spec, implement, tdd) → 7. Изменить и проверить текст → 8. Подготовить PR (pr) → 9. Сверить с целью и стандартами, выполнить проверки (code-review) → 10. Проверить результат способом проекта (verify-app) → 11. Независимо проверить изменение → 12. Раздельно проверить стандарты, спеку и результат → 13. Сверить доказательства, права и автоматику → 14. Влить проверенную версию → 15. Выпустить и проверить рабочую версию → 16. Вернуть в исходный чат результат и точку остановки" src="flow/ru-light.svg" width="440">
+  <img alt="Порядок работы: 1. Сверить цель, начатую работу и границы (pipeline) → 2. Создать или дополнить одну карточку и остановиться (define-task) → 3. Найти или подготовить задачу для исполнения (define-task) → 4. Один раз передать работу в новую сессию → 5. Выбрать один путь или этапы с зависимостями (plan) → 6. Реализовать изменение с тестами (implement, tdd) → 7. Выполнить порученные части и собрать их вместе (implement-plan, implement, tdd) → 8. Изменить и проверить текст → 9. Подготовить PR (pr) → 10. Сверить с целью и стандартами, выполнить проверки (code-review) → 11. Проверить результат способом проекта (verify-app) → 12. Независимо проверить изменение → 13. Раздельно проверить стандарты, спеку и результат → 14. Сверить доказательства, права и автоматику → 15. Влить проверенную версию → 16. Выпустить и проверить рабочую версию → 17. Вернуть в исходный чат результат и точку остановки" src="flow/ru-light.svg" width="440">
 </picture>
 
 <!-- /skl:flow -->
@@ -39,7 +41,7 @@
 
 | Скилл | Что делает | Автор |
 | --- | --- | --- |
-| [pipeline](skills/pipeline/SKILL.md) | Deliver a software change, resume it or act on reviewed work. | [KirillSachkov](https://github.com/KirillSachkov) |
+| [pipeline](skills/pipeline/SKILL.md) | DevPipeline – deliver a software change, resume it or act on reviewed work. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [verify-app](skills/verify-app/SKILL.md) | Check promised behaviour in the running program at a known revision. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [pr](skills/pr/SKILL.md) | Use when writing a PR body. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [retro](skills/retro/SKILL.md) | Review a session or prevent recurrence of a confirmed mistake. | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -55,9 +57,9 @@
 | [research](skills/research/SKILL.md) | Investigate a question using primary sources. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [domain-modeling](skills/domain-modeling/SKILL.md) | Build and sharpen a project's domain model. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | Interview the user about a design and document agreed terms and decisions when requested. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [to-spec](skills/to-spec/SKILL.md) | Record or expand one task or spec from the discussion. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [to-tickets](skills/to-tickets/SKILL.md) | Split an agreed goal into independently verifiable slices and identify blockers. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [implement-spec](skills/implement-spec/SKILL.md) | Integrate assigned parts of a spec into one checked result. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [define-task](skills/define-task/SKILL.md) | Record or expand one task or spec from the discussion. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [plan](skills/plan/SKILL.md) | Choose how to build a software change in DevPipeline. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [implement-plan](skills/implement-plan/SKILL.md) | Execute and integrate several agreed outcomes in DevPipeline. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Writing documents for agents. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
 <!-- /skl:skills -->
@@ -93,11 +95,25 @@ npx -y skills add KirillSachkov/dev-skills --skill "*" -y       # в этот п
 npx -y skills add KirillSachkov/dev-skills --skill "*" -g -y    # для всех проектов этого компьютера
 ```
 
-Затем открой новый чат. Агент должен видеть там: `pipeline`, `verify-app`, `pr`, `retro`, `setup-project`, `implement`, `tdd`, `code-review`, `codebase-design`, `diagnosing-bugs`, `prototype`, `improve-codebase-architecture`, `grilling`, `research`, `domain-modeling`, `grill-with-docs`, `to-spec`, `to-tickets`, `implement-spec`, `writing-for-agents`.
+Затем открой новый чат. Агент должен видеть там: `pipeline`, `verify-app`, `pr`, `retro`, `setup-project`, `implement`, `tdd`, `code-review`, `codebase-design`, `diagnosing-bugs`, `prototype`, `improve-codebase-architecture`, `grilling`, `research`, `domain-modeling`, `grill-with-docs`, `define-task`, `plan`, `implement-plan`, `writing-for-agents`.
 
 <!-- /skl:install -->
 
 ## Обновление
+
+**Первый переход со старых имён через skl.** Попроси агента обновить установленный пак целиком. Сначала он проверит источник, местное имя пака, замены, конфликты и незавершённые правки. Для обычной установки `dev` порядок такой. Перед применением каждой команды сверь план. До конца проверки приостанови работу в затронутых проектах.
+
+```sh
+skl update KirillSachkov/dev-skills --new
+skl update KirillSachkov/dev-skills --new --apply
+skl pack drop dev to-spec to-tickets implement-spec
+skl pack drop dev to-spec to-tickets implement-spec --apply
+skl sync
+skl sync --apply
+skl status --check
+```
+
+Перед исключением старых имён проверь, что обновление принесло все три замены. Подставь местное имя пака и только оставшиеся старые имена. Сохрани местные версии и посторонние правки. В проектах обнови ссылки соответственно на `define-task`, `plan` и `implement-plan`. Проверь в lock-файле и новом чате, что каждый скилл установлен один раз. Старые исходники останутся в библиотеке. При новой установке и последующих обновлениях этот переход пропусти.
 
 <!-- skl:update -->
 
@@ -139,9 +155,9 @@ npx -y skills update -p -y --discover
 | research | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/research/LICENSE) |
 | domain-modeling | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/domain-modeling/LICENSE) |
 | grill-with-docs | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/grill-with-docs/LICENSE) |
-| to-spec | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/to-spec/LICENSE) |
-| to-tickets | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/to-tickets/LICENSE) |
-| implement-spec | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/implement-spec/LICENSE) |
+| define-task | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/define-task/LICENSE) |
+| plan | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/plan/LICENSE) |
+| implement-plan | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/implement-plan/LICENSE) |
 | writing-for-agents | [mattpocock/skills](https://github.com/mattpocock/skills) | [MIT](skills/writing-for-agents/LICENSE) |
 
 <!-- /skl:authors -->
