@@ -1,9 +1,11 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+description: "Use when creating or editing skills, AGENTS.md, CLAUDE.md or other guidance an agent reads. Clarify when to load each reference and how to tell when work is complete."
 ---
 
-Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.
+# Write for agents
+
+Start with the decision an agent needs to make. Put the trigger where the agent will see it, the steps where it will use them and a check at the end of each step. Test the result with a realistic request and a similar request that should take a different path.
 
 When the document you're writing is a skill, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) for frontmatter, invocation choice, and router skills.
 

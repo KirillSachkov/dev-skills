@@ -41,26 +41,26 @@
 
 | Скилл | Что делает | Автор |
 | --- | --- | --- |
-| [pipeline](skills/pipeline/SKILL.md) | DevPipeline – deliver a software change, resume it or act on reviewed work. | [KirillSachkov](https://github.com/KirillSachkov) |
-| [verify-app](skills/verify-app/SKILL.md) | Check promised behaviour in the running program at a known revision. | [KirillSachkov](https://github.com/KirillSachkov) |
-| [pr](skills/pr/SKILL.md) | Use when writing a PR body. | [KirillSachkov](https://github.com/KirillSachkov) |
-| [retro](skills/retro/SKILL.md) | Review a session or prevent recurrence of a confirmed mistake. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [setup-project](skills/setup-project/SKILL.md) | Configure a software project for dev or change its delivery, checks or verification settings. | [KirillSachkov](https://github.com/KirillSachkov) |
-| [implement](skills/implement/SKILL.md) | Build an assigned change from a brief, task or spec. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [tdd](skills/tdd/SKILL.md) | Test-driven development. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [code-review](skills/code-review/SKILL.md) | Review a branch, PR or working changes against both project standards and the agreed result. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [codebase-design](skills/codebase-design/SKILL.md) | Shared vocabulary for designing deep modules. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) | Diagnose a hard bug or performance regression. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [prototype](skills/prototype/SKILL.md) | Build a throwaway prototype to test a design question about behaviour or UI. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | Find costly seams in a codebase and recommend where deeper modules would improve testability and maintenance. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [grilling](skills/grilling/SKILL.md) | Stress-test a plan, idea or decision when the user requests a design interview. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [research](skills/research/SKILL.md) | Investigate a question using primary sources. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [domain-modeling](skills/domain-modeling/SKILL.md) | Build and sharpen a project's domain model. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [grill-with-docs](skills/grill-with-docs/SKILL.md) | Interview the user about a design and document agreed terms and decisions when requested. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [define-task](skills/define-task/SKILL.md) | Record or expand one task or spec from the discussion. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [plan](skills/plan/SKILL.md) | Choose how to build a software change in DevPipeline. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [implement-plan](skills/implement-plan/SKILL.md) | Execute and integrate several agreed outcomes in DevPipeline. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [writing-for-agents](skills/writing-for-agents/SKILL.md) | Writing documents for agents. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [pipeline](skills/pipeline/SKILL.md) | Use when asked to build, fix or resume a software change, show it for approval, merge it or release it. | [KirillSachkov](https://github.com/KirillSachkov) |
+| [verify-app](skills/verify-app/SKILL.md) | Use when asked to prove that a change works in a running app, CLI or bot. | [KirillSachkov](https://github.com/KirillSachkov) |
+| [pr](skills/pr/SKILL.md) | Use when drafting or revising a pull request description. | [KirillSachkov](https://github.com/KirillSachkov) |
+| [retro](skills/retro/SKILL.md) | Use when reviewing a past session or preventing a confirmed process mistake from recurring. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [setup-project](skills/setup-project/SKILL.md) | Use when onboarding a repository or changing its standing rules for tracking work, verification, merge or release. | [KirillSachkov](https://github.com/KirillSachkov) |
+| [implement](skills/implement/SKILL.md) | Use when assigned the build step for one agreed outcome. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [tdd](skills/tdd/SKILL.md) | Use when building or fixing behaviour test-first, practising red–green–refactor or adding integration tests. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [code-review](skills/code-review/SKILL.md) | Use when reviewing a branch, pull request or local diff for defects, missed requirements or violations of project standards. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [codebase-design](skills/codebase-design/SKILL.md) | Use when designing a module interface, choosing a seam or making behaviour easier to test and navigate. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) | Use when investigating incorrect results, intermittent failures or performance regressions. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [prototype](skills/prototype/SKILL.md) | Use when a design choice needs a throwaway experiment. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | Use when surveying a codebase for structural problems or deciding where to refactor first. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [grilling](skills/grilling/SKILL.md) | Use when asked to challenge an idea, plan or decision through questions. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [research](skills/research/SKILL.md) | Use when a question needs evidence from primary sources, such as a version-specific API claim or a discrepancy between docs and code. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [domain-modeling](skills/domain-modeling/SKILL.md) | Use when resolving ambiguous domain terms, maintaining a project glossary or documenting an architectural decision in an ADR. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [grill-with-docs](skills/grill-with-docs/SKILL.md) | Use when a design interview should also update project documentation. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [define-task](skills/define-task/SKILL.md) | Use when asked to draft, record or expand a software task or specification. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [plan](skills/plan/SKILL.md) | Use when planning a software change, breaking it into stages or tickets, or deciding how to split an assigned build. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [implement-plan](skills/implement-plan/SKILL.md) | Use when assigned to execute and integrate several agreed outcomes. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [writing-for-agents](skills/writing-for-agents/SKILL.md) | Use when creating or editing skills, AGENTS.md, CLAUDE.md or other guidance an agent reads. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
 <!-- /skl:skills -->
 
