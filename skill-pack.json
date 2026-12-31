@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "dev",
-  "when": "в проекте пишут программу. От задачи или спеки до согласованного результата. Настройка – setup-project",
+  "when": "Use for software projects, from defining a task to verifying delivery. Start with setup-project to configure a repository.",
   "skills": [
     {
       "name": "pipeline",
