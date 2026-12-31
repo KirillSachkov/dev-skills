@@ -42,7 +42,7 @@ An explicit hold overrides standing permission. Otherwise follow **Merge**. With
 | [pipeline](skills/pipeline/SKILL.md) | Deliver a software change, resume it or act on reviewed work. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [verify-app](skills/verify-app/SKILL.md) | Check promised behaviour in the running program at a known revision. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [pr](skills/pr/SKILL.md) | Use when writing a PR body. | [KirillSachkov](https://github.com/KirillSachkov) |
-| [retro](skills/retro/SKILL.md) | Review a coding session and suggest improvements to the agent's environment. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [retro](skills/retro/SKILL.md) | Review a session or prevent recurrence of a confirmed mistake. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [setup-project](skills/setup-project/SKILL.md) | Configure a software project for dev or change its delivery, checks or verification settings. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [implement](skills/implement/SKILL.md) | Build an assigned change from a brief, task or spec. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [tdd](skills/tdd/SKILL.md) | Test-driven development. | [mattpocock/skills](https://github.com/mattpocock/skills) |
