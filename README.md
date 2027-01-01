@@ -54,7 +54,7 @@ An explicit hold overrides standing permission. Otherwise follow **Merge**. With
 | [prototype](skills/prototype/SKILL.md) | Use when a design choice needs a throwaway experiment. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | Use when surveying a codebase for structural problems or deciding where to refactor first. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grilling](skills/grilling/SKILL.md) | Use when asked to challenge an idea, plan or decision through questions. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [research](skills/research/SKILL.md) | Use when a question needs evidence from primary sources, such as a version-specific API claim or a discrepancy between docs and code. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [research](skills/research/SKILL.md) | Use when a question needs evidence from primary sources, such as a version-specific API claim or a discrepancy between docs and code, or when it contains a… | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [domain-modeling](skills/domain-modeling/SKILL.md) | Use when resolving ambiguous domain terms, maintaining a project glossary or documenting an architectural decision in an ADR. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | Use when a design interview should also update project documentation. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [define-task](skills/define-task/SKILL.md) | Use when asked to draft, record or expand a software task or specification. | [mattpocock/skills](https://github.com/mattpocock/skills) |
