@@ -17,10 +17,13 @@ def instant(value):
     return dt.astimezone(timezone.utc)
 
 
-def body(parts):
+def body(parts, *, allow_local_image=False):
     if isinstance(parts, str):
         return parts
-    if isinstance(parts, list) and all(p.get('type') in ('text', 'image', 'input_text', 'input_image') for p in parts):
+    allowed = ('text', 'image', 'input_text', 'input_image')
+    if allow_local_image:
+        allowed += ('localImage',)
+    if isinstance(parts, list) and all(p.get('type') in allowed for p in parts):
         return ' '.join(p['text'] for p in parts if p['type'] in ('text', 'input_text'))
     return ''
 
@@ -175,7 +178,7 @@ class Index:
                 if (data.get('initiator') == 'user' and data.get('senderUserId')
                         and not data.get('senderThreadId')
                         and data.get('systemMessageKind') in (None, 'unlabeled')):
-                    self.add('bb', f'{tid}#msg={seq}', event['createdAt'], body(data['input']))
+                    self.add('bb', f'{tid}#msg={seq}', event['createdAt'], body(data['input'], allow_local_image=True))
 
     def report(self):
         rows = sorted(self.rows.values(), key=lambda r: (r['utc'], r['source'], r['ref']))
