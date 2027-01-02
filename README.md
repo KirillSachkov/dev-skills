@@ -12,26 +12,27 @@ Use these skills to turn a discussion into a task and, when asked, deliver a che
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="flow/en-dark.svg">
-  <img alt="The order of work: 1. Check the goal, existing work and limits (pipeline) → 2. Create or expand one card and stop (define-task) → 3. Find or prepare the task for execution (define-task) → 4. Hand off once to a fresh session → 5. Choose one change or dependent stages (plan) → 6. Build the change with tests (implement, tdd) → 7. Build assigned parts and integrate them (implement-plan, implement, tdd) → 8. Edit and reread the text → 9. Prepare the pull request (pr) → 10. Review against goal and standards, run checks (code-review) → 11. Try each result using the chosen verifier (verify-app) → 12. Review and verify independently → 13. Separate standards, spec and verification reviews → 14. Check evidence, authority and automatic effects → 15. Merge the checked revision → 16. Release and check the live result → 17. Return evidence and stopping point to the origin" src="flow/en-light.svg" width="440">
+  <img alt="The order of work: 1. Check the goal, existing work and limits (pipeline) → 2. Create or expand one card and stop (define-task) → 3. Find or prepare the task for execution (define-task) → 4. Hand off once to a fresh session → 5. Choose one change or dependent stages (plan) → 6. Build the change with tests (implement, tdd) → 7. Build assigned parts and integrate them (implement-plan, implement, tdd) → 8. Edit and reread the text → 9. Prepare the pull request (pr) → 10. Review against goal and standards, run checks (code-review) → 11. Try each result using the chosen verifier (verify-app) → 12. Review and verify independently → 13. Review the code and try the result separately → 14. Check evidence, authority and automatic effects → 15. Merge the checked revision → 16. Release and check the live result → 17. Return evidence and stopping point to the origin" src="flow/en-light.svg" width="440">
 </picture>
 
 <!-- /skl:flow -->
 
 ## Start
 
-After installation open a fresh project chat and say “Set this project up for the dev pack.” The agent records how to work here in `docs/agents/project-settings.md` or the project's existing guide. An empty project can start locally with a private brief. A board, GitHub and CI are optional unless the project requires them. Use a fresh session after discussion unless asked to stay. You can start work alone. By default independent review is required for code and agent instructions. Without a reviewer that check stays pending unless the project explicitly allows an exception.
+After installation open a fresh project chat and say “Set this project up for the dev pack.” The agent records how to work here in `docs/agents/project-settings.md` or the project's existing guide. An empty project can start locally with a private brief. A board, GitHub and CI are optional unless the project requires them. After discussion work continues in the same chat and a sub-agent reviews it independently. A fresh session opens when you ask or for substantial work in another project. You can start work alone. By default independent review is required for code and agent instructions. Without a reviewer that check stays pending unless the project explicitly allows an exception.
 
 | You say | Result |
 | --- | --- |
 | “Create a task to export a report” | One new or updated card with the goal and acceptance criteria. Work waits. |
 | “Write a spec for it” | More detail on the same card. Work still waits. |
-| “Implement it” after discussion | A fresh session gets the agreement and limits once. Questions and evidence return to this chat when supported. |
+| “Implement it” after discussion | The agent builds and checks it here. |
+| “Hand it to a fresh session” | A fresh session gets the agreement and limits once. Questions and evidence return to this chat when supported. |
 | “Show me first” | A checked result for inspection before merge |
 | “Merge it” | Merge the identified change once checks pass. Release needs its own authority. |
 | “Merge without releasing” | Defer release. If merging would put the change into use, stop before merging. |
 | “Release it” | Release the agreed version through the project procedure and check it live |
 
-Without a launcher you get a brief to open in a new chat. Say “do it here” to stay. Direct assignments can start here. Without a tracker you get the card in chat or an agreed file.
+Without a launcher you get a brief to open in a new chat. Direct assignments can start here. Without a tracker you get the card in chat or an agreed file.
 
 An explicit hold overrides standing permission. Otherwise follow **Merge**. Without permission, show the result and wait. **After the merge** decides whether deployment is automatic, authorized separately, pending or unnecessary. A task can limit either. A project verifier can replace `verify-app`. Projects choosing the bundled GitHub merge check need Git, Python 3.9+, authenticated `gh` and GitHub Actions.
 
