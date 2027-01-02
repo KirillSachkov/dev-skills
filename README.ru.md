@@ -46,7 +46,7 @@
 | [pipeline](skills/pipeline/SKILL.md) | Use when asked to build, fix or resume a software change, show it for approval, merge it or release it. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [verify-app](skills/verify-app/SKILL.md) | Use when asked to prove that a change works in a running app, CLI or bot. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [pr](skills/pr/SKILL.md) | Use when drafting or revising a pull request description. | [KirillSachkov](https://github.com/KirillSachkov) |
-| [retro](skills/retro/SKILL.md) | Use when reviewing a past session or preventing a confirmed process mistake from recurring. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [retro](skills/retro/SKILL.md) | Use on request to review a past failure, prevent a confirmed process mistake, find recurring corrections across conversations (retro history), or check… | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [setup-project](skills/setup-project/SKILL.md) | Use when onboarding a repository or changing its standing rules for tracking work, verification, merge or release. | [KirillSachkov](https://github.com/KirillSachkov) |
 | [implement](skills/implement/SKILL.md) | Use when assigned the build step for one agreed outcome. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [tdd](skills/tdd/SKILL.md) | Use when building or fixing behaviour test-first, practising red–green–refactor or adding integration tests. | [mattpocock/skills](https://github.com/mattpocock/skills) |
