@@ -12,7 +12,7 @@
     {"id":"goal","name":{"en":"Check the goal, existing work and limits","ru":"Сверить цель, начатую работу и границы"},"who":"agent","skills":["pipeline"]},
     {"id":"card","name":{"en":"Create or expand one card and stop","ru":"Создать или дополнить одну карточку и остановиться"},"who":"agent","skills":["define-task"],"routes":["record"]},
     {"id":"brief","name":{"en":"Find or prepare the task for execution","ru":"Найти или подготовить задачу для исполнения"},"who":"agent","skills":["define-task"],"routes":["small","full","spec","documents"]},
-    {"id":"start","name":{"en":"Hand off once to a fresh session","ru":"Один раз передать работу в новую сессию"},"who":"agent","routes":["small","full","spec","documents"],"if":{"en":"the owner asks or substantial work belongs to another project","ru":"попросил владелец или большая работа в другом проекте"}},
+    {"id":"start","name":{"en":"Hand off once to a separate or watched session","ru":"Один раз передать работу в отдельную сессию или под присмотр"},"who":"agent","routes":["small","full","spec","documents"],"if":{"en":"the owner asks or substantial work belongs to another project","ru":"попросил владелец или большая работа в другом проекте"}},
     {"id":"parts","name":{"en":"Choose one change or dependent stages","ru":"Выбрать один путь или этапы с зависимостями"},"who":"agent","skills":["plan"],"routes":["small","full","spec"]},
     {"id":"build","name":{"en":"Build the change with tests","ru":"Реализовать изменение с тестами"},"who":"agent","skills":["implement","tdd"],"routes":["small","full"]},
     {"id":"integrate","name":{"en":"Build assigned parts and integrate them","ru":"Выполнить порученные части и собрать их вместе"},"who":"agent","skills":["implement-plan","implement","tdd"],"routes":["spec"]},
@@ -25,6 +25,6 @@
     {"id":"gate","name":{"en":"Check evidence, authority and automatic effects","ru":"Сверить доказательства, права и автоматику"},"who":"agent","routes":["small","full","spec","documents","delivery"],"next":{"to":"report","when":{"en":"Show, missing proof or a conflicting effect","ru":"нужен показ, не хватает проверки или действие нарушит запрет"}}},
     {"id":"merge","name":{"en":"Merge the checked revision","ru":"Влить проверенную версию"},"who":"agent","routes":["small","full","spec","documents","delivery"],"if":{"en":"merge is authorized and still pending","ru":"слияние разрешено и ещё не выполнено"}},
     {"id":"release","name":{"en":"Release and check the live result","ru":"Выпустить и проверить рабочую версию"},"who":"agent","routes":["small","full","spec","documents","delivery"],"if":{"en":"the project or owner authorizes release and no hold applies","ru":"выпуск разрешён проектом или владельцем и не отложен"}},
-    {"id":"report","name":{"en":"Return evidence and stopping point to the origin","ru":"Вернуть в исходный чат результат и точку остановки"},"who":"agent","routes":["small","full","spec","documents","delivery"]}
+    {"id":"report","name":{"en":"Report the evidence and stopping point","ru":"Показать результат и точку остановки"},"who":"agent","routes":["small","full","spec","documents","delivery"]}
   ]
 }
